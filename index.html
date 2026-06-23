@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTU AI Study Assistant - RAG Learning Platform</title>
+    <meta name="description"
+        content="AI-Powered VTU Study Assistant. Ask questions, extract answers, and get insights from your VTU textbooks, notes, and question papers.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>VTU AI <span class="gradient-text">Study Assistant</span></span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link active" id="link-home"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#upload-section" class="nav-link" id="link-upload"><i class="fa-solid fa-cloud-arrow-up"></i>
+                    Upload PDFs</a>
+                <a href="#chat-section" class="nav-link" id="link-chat"><i class="fa-solid fa-comments"></i> Ask AI</a>
+                <a href="#tools-section" class="nav-link" id="link-tools"><i
+                        class="fa-solid fa-wand-magic-sparkles"></i> Study Tools</a>
+                <a href="#about-section" class="nav-link" id="link-about"><i class="fa-solid fa-circle-info"></i>
+                    About</a>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero-section">
+            <div class="hero-container">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>Next-Gen RAG Learning Platform</span>
+                </div>
+                <h1 class="hero-title">
+                    AI-Powered <br>
+                    <span class="gradient-text">VTU Study Assistant</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Ask Questions From VTU Notes, Textbooks and Question Papers. Get precise, semantic responses with
+                    exact source citations in seconds.
+                </p>
+                <div class="hero-actions">
+                    <a href="#upload-section" class="btn btn-primary" id="btn-get-started">
+                        <span>Get Started</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#tools-section" class="btn btn-secondary" id="btn-try-tools">
+                        <span>Advanced Study Tools</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace: Upload & Chat Grid -->
+        <div class="workspace-grid">
+            <!-- Upload Section -->
+            <section class="upload-section glass-panel" id="upload-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Knowledge Source</h2>
+                        <p class="section-subtitle">Upload your VTU study materials</p>
+                    </div>
+                </div>
+
+                <div class="dropzone-container" id="dropzone">
+                    <input type="file" id="file-input" accept=".pdf" class="file-input" multiple>
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon-glow">
+                            <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                        </div>
+                        <h3>Drag & drop your PDF file here</h3>
+                        <p>or click to browse from device</p>
+                        <span class="file-limits">Supported format: PDF only (Max 10MB)</span>
+                    </div>
+                </div>
+
+                <!-- Progress & File List Container -->
+                <div class="file-list-container" id="file-list-container" style="display: none;">
+                    <h4>Uploaded Documents</h4>
+                    <div class="file-list" id="file-list">
+                        <!-- Dynamically populated files -->
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="upload-btn" disabled>
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Process Documents</span>
+                </button>
+            </section>
+
+            <!-- Chat Section -->
+            <section class="chat-section glass-panel" id="chat-section">
+                <div class="section-header chat-header">
+                    <div class="chat-header-info">
+                        <div class="ai-avatar-header">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <h2 class="section-title">Study Assistant Chat</h2>
+                            <p class="section-subtitleStatus" id="chat-status">Ready to analyze notes</p>
+                        </div>
+                    </div>
+                    <button class="btn-clear-chat" id="clear-chat-btn" title="Clear Chat History">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+
+                <div class="chat-messages-container" id="chat-messages">
+                    <!-- Default System Message -->
+                    <div class="message system-message">
+                        <div class="message-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="message-content-wrapper">
+                            <div class="message-sender">VTU AI Assistant</div>
+                            <div class="message-text">
+                                Hello! Upload your VTU textbooks, lecture notes, or previous years' question papers.
+                                Once processed, I can help answer questions with precise explanations and cite the
+                                original pages!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <form class="chat-input-form" id="chat-form">
+                        <input type="text" id="chat-input" placeholder="Ask a question from the uploaded documents..."
+                            autocomplete="off" required>
+                        <button type="submit" class="chat-send-btn" id="send-btn" aria-label="Send message">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Advanced Study Tools Section -->
+        <section class="tools-section glass-panel" id="tools-section"
+            style="max-width: 1200px; margin: 0 auto 4rem auto; padding: 2.5rem;">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <h2 class="section-title">Advanced Study Aids Generator</h2>
+                    <p class="section-subtitle">Generate custom learning aids from uploaded PDF documents</p>
+                </div>
+            </div>
+
+            <div class="tools-control-bar">
+                <input type="text" id="tool-topic-input"
+                    placeholder="Optional: Enter a specific topic (e.g. 'Virtualization', 'Module 3') to focus on..."
+                    autocomplete="off">
+            </div>
+
+            <div class="tools-grid">
+                <!-- Module Summary -->
+                <div class="tool-card" data-type="summary">
+                    <div class="tool-card-icon"><i class="fa-solid fa-compress"></i></div>
+                    <h3>Module Summary</h3>
+                    <p>Condense sections into highly structured module study summaries.</p>
+                    <button class="btn btn-secondary btn-sm generate-tool-btn">Generate</button>
+                </div>
+                <!-- Important Questions -->
+                <div class="tool-card" data-type="questions">
+                    <div class="tool-card-icon"><i class="fa-solid fa-circle-question"></i></div>
+                    <h3>Important Questions</h3>
+                    <p>Generate important exam questions along with standard answers.</p>
+                    <button class="btn btn-secondary btn-sm generate-tool-btn">Generate</button>
+                </div>
+                <!-- MCQs -->
+                <div class="tool-card" data-type="mcqs">
+                    <div class="tool-card-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>Multiple Choice (MCQs)</h3>
+                    <p>Generate practice MCQs with detailed explanations and options.</p>
+                    <button class="btn btn-secondary btn-sm generate-tool-btn">Generate</button>
+                </div>
+                <!-- Viva Prep -->
+                <div class="tool-card" data-type="viva">
+                    <div class="tool-card-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h3>Viva Questions</h3>
+                    <p>10 quick-fire oral question and answer sets for labs or exams.</p>
+                    <button class="btn btn-secondary btn-sm generate-tool-btn">Generate</button>
+                </div>
+                <!-- Interview Prep -->
+                <div class="tool-card" data-type="interview">
+                    <div class="tool-card-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>Interview Prep</h3>
+                    <p>Technical concept-based questions with deep analytical answers.</p>
+                    <button class="btn btn-secondary btn-sm generate-tool-btn">Generate</button>
+                </div>
+                <!-- Revision Notes -->
+                <div class="tool-card" data-type="notes">
+                    <div class="tool-card-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Revision Notes</h3>
+                    <p>Generate condensed notes, bullet sheets, and key takeaways.</p>
+                    <button class="btn btn-secondary btn-sm generate-tool-btn">Generate</button>
+                </div>
+            </div>
+
+            <!-- Tool Output Workspace -->
+            <div class="tool-output-panel" id="tool-output-panel" style="display: none;">
+                <div class="tool-output-header">
+                    <h3 id="tool-output-title">Study Aid Content</h3>
+                    <div class="tool-output-actions">
+                        <button class="btn btn-secondary btn-sm" id="export-pdf-btn">
+                            <i class="fa-solid fa-file-pdf"></i> Export / Print Notes
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="close-tool-panel-btn">Close</button>
+                    </div>
+                </div>
+                <!-- Print Content Area -->
+                <div class="tool-output-body" id="tool-output-body">
+                    <!-- Dynamic Response Content -->
+                </div>
+                <!-- Citation List -->
+                <div class="tool-output-citations" id="tool-output-citations">
+                    <!-- Citation markers -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section glass-panel" id="about-section">
+            <div class="about-grid">
+                <div class="about-info">
+                    <h2 class="about-title"><span class="gradient-text">How It Works</span></h2>
+                    <p>VTU AI Study Assistant uses Retrieval-Augmented Generation (RAG) to provide contextual learning
+                        assistance specifically tailored to Visvesvaraya Technological University curriculum materials.
+                    </p>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-scissors"></i></div>
+                            <div>
+                                <h4>Recursive Chunking</h4>
+                                <p>Extracts PDF texts and partitions them into 1000-character segments with sliding
+                                    overlaps to retain semantic continuity.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div>
+                                <h4>Vector Embeddings</h4>
+                                <p>Converts text segments into highly detailed numerical vectors mapping complex subject
+                                    relationships.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <div>
+                                <h4>RAG Retrieval</h4>
+                                <p>Queries vector databases for high-ranking matches and feeds them to Gemini LLM for
+                                    precise citations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 VTU AI Study Assistant. Built for VTU engineering students.</p>
+            <p>created by Sunaina B ballary</p>
+            <div class="footer-links">
+                <a href="#"><i class="fa-brands fa-github"></i> Source</a>
+                <a href="#"><i class="fa-solid fa-book-bookmark"></i> Resources</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main Logic Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
