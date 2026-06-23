@@ -4,7 +4,7 @@ import chromadb
 from chromadb.config import Settings
 import google.generativeai as genai
 try:
-    from utils.embedding_manager import EmbeddingManager
+    from embedding_manager import EmbeddingManager
 except ModuleNotFoundError:
     from embedding_manager import EmbeddingManager
 
