@@ -1,7 +1,11 @@
 import os
+import sys
 from flask import Flask, request, jsonify, render_template
 from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
+
+# Append utils directory to python path for direct imports
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'utils')))
 
 # Import utilities
 from pdf_loader import load_pdf, extract_text, create_chunks
