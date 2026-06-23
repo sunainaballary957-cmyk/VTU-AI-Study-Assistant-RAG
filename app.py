@@ -4,8 +4,8 @@ from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 
 # Import utilities
-from utils.pdf_loader import load_pdf, extract_text, create_chunks
-from utils.rag_engine import RAGEngine
+from pdf_loader import load_pdf, extract_text, create_chunks
+from rag_engine import RAGEngine
 
 # Load environment variables
 load_dotenv()
@@ -168,6 +168,7 @@ def generate_study_aid():
 @app.errorhandler(413)
 def request_entity_too_large(error):
     return jsonify({"success": False, "error": "File size exceeds the 10MB limit."}), 413
+
 
 
 if __name__ == "__main__":
