@@ -6,3 +6,5 @@ chromadb==0.4.24
 google-generativeai==0.4.1
 python-dotenv==1.0.1
 werkzeug==3.0.1
+numpy==1.26.4
+gunicorn==21.2.0
